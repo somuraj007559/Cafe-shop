@@ -58,13 +58,29 @@ const OtpPage: React.FC = () => {
                         <input
                             key={index}
                             type="text"
+                            inputMode="numeric"
+                            pattern="\d*"
                             maxLength={1}
                             value={digit}
-                            ref={(el) => (inputsRef.current[index] = el)}
+                            ref={(el) => { inputsRef.current[index] = el; }}
                             onChange={(e) => handleChange(e.target.value, index)}
                             onKeyDown={(e) => handleKeyDown(e, index)}
+                            onFocus={(e) => e.currentTarget.select()}
+                            onPaste={(e: React.ClipboardEvent<HTMLInputElement>) => {
+                                e.preventDefault();
+                                const paste = e.clipboardData.getData("text").replace(/\D/g, "");
+                                if (!paste) return;
+                                const newOtp = [...otp];
+                                for (let i = 0; i < paste.length && index + i < newOtp.length; i++) {
+                                    newOtp[index + i] = paste[i];
+                                }
+                                setOtp(newOtp);
+                                const nextIndex = Math.min(newOtp.length - 1, index + paste.length - 1);
+                                inputsRef.current[nextIndex]?.focus();
+                            }}
                             className="w-14 h-14 text-center text-xl border border-gray-300 rounded-md 
                                        focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            aria-label={`OTP digit ${index + 1}`}
                         />
                     ))}
                 </div>

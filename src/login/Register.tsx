@@ -21,7 +21,8 @@ const Register: React.FC = () => {
         }
 
         alert("Registration successful!");
-        navigate("/");
+        // After successful registration, navigate to the main app/home
+        navigate("/home");
     };
 
     return (
@@ -30,17 +31,10 @@ const Register: React.FC = () => {
             <div className="w-1/2 bg-blue-600 text-white flex flex-col justify-center items-center px-12 relative overflow-hidden">
                 <div className="absolute inset-0 bg-blue-600 opacity-90"></div>
                 <div className="relative z-10 text-center">
-                    <h2 className="text-3xl font-bold mb-4">Welcome Back!</h2>
+                    <h2 className="text-3xl font-bold mb-4">New Account?</h2>
                     <p className="mb-6 text-sm opacity-90">
-                        To keep connected with us, please login with your personal info.
+                        Sign up and discover a whole new experience.
                     </p>
-
-                    {/* <button
-                        onClick={() => navigate("/login")}
-                        className="px-8 py-2 border border-white text-white rounded-full hover:bg-white hover:text-blue-600 transition duration-300"
-                    >
-                        SIGN IN
-                    </button> */}
                 </div>
             </div>
 
@@ -52,13 +46,22 @@ const Register: React.FC = () => {
 
                 {/* Social Login */}
                 <div className="flex items-center justify-center gap-4 mb-6">
-                    <button className="border border-gray-300 rounded-full p-3 hover:bg-gray-100 transition">
+                    <button
+                        onClick={() => window.open("https://www.facebook.com/login", "_blank")}
+                        className="border border-gray-300 rounded-full p-3 hover:bg-gray-100 transition"
+                    >
                         <FaFacebookF className="text-blue-600" />
                     </button>
-                    <button className="border border-gray-300 rounded-full p-3 hover:bg-gray-100 transition">
+                    <button
+                        onClick={() => window.open("https://accounts.google.com", "_blank")}
+                        className="border border-gray-300 rounded-full p-3 hover:bg-gray-100 transition"
+                    >
                         <FcGoogle />
                     </button>
-                    <button className="border border-gray-300 rounded-full p-3 hover:bg-gray-100 transition">
+                    <button
+                        onClick={() => window.open("https://www.linkedin.com/login", "_blank")}
+                        className="border border-gray-300 rounded-full p-3 hover:bg-gray-100 transition"
+                    >
                         <FaLinkedinIn className="text-blue-700" />
                     </button>
                 </div>
@@ -115,12 +118,12 @@ const Register: React.FC = () => {
                     </button>
 
                     <p className="mt-6 text-center text-sm text-gray-600">
-                        Don’t have an account?{" "}
+                        Already have an account?{" "}
                         <span
                             onClick={() => navigate("/login")}
                             className="text-blue-600 font-semibold hover:underline cursor-pointer transition-all duration-300"
                         >
-                            Sign Up
+                            Sign In
                         </span>
                     </p>
                 </form>

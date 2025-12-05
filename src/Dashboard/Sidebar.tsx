@@ -1,4 +1,4 @@
-import { useState, type SetStateAction } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { BsGrid1X2Fill, BsFillArchiveFill } from 'react-icons/bs';
 import { BsPeopleFill, BsFillGearFill } from 'react-icons/bs';
@@ -15,12 +15,12 @@ function Sidebar() {
     const [openMenu, setOpenMenu] = useState<string | null>(null);
     const location = useLocation();
 
-    const toggleMenu = (label: string | SetStateAction<null>) => {
-        setOpenMenu(openMenu === label ? null : label);
+    const toggleMenu = (label: string) => {
+        setOpenMenu(prev => (prev === label ? null : label));
     };
 
     const menuItems = [
-        { icon: <BsGrid1X2Fill />, label: 'Dashboard', path: '/dashboard' },
+        { icon: <BsGrid1X2Fill />, label: 'Home', path: '/home' },
         { icon: <BsFillArchiveFill />, label: 'Menu', path: '/menu' },
         { icon: <BsPeopleFill />, label: 'Billing', path: '/billing' },
 
@@ -37,7 +37,7 @@ function Sidebar() {
         },
 
         { icon: <FaBoxes />, label: 'Inventory', path: '/inventory' },
-        { icon: <BiSolidPurchaseTag />, label: 'Purchase & Vendor', path: '/purchase-vendor' },
+        { icon: <BiSolidPurchaseTag />, label: 'Purchase & Vendor', path: '/purchase' },
         { icon: <GiWallet />, label: 'Expense', path: '/expense' },
         { icon: <RiShoppingBag4Fill />, label: 'Customer', path: '/customer' },
         { icon: <IoIosPeople />, label: 'Employee', path: '/employees' },
@@ -46,7 +46,7 @@ function Sidebar() {
     ];
 
     return (
-        <aside className="h-screen flex flex-col justify-between bg-white border-r border-gray-200 shadow-sm">
+        <aside className="sticky top-0 h-screen flex flex-col justify-between bg-white border-r border-gray-200 shadow-sm">
 
             {/* Logo */}
             <div className="flex items-center justify-center h-16 border-b border-gray-100">

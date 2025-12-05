@@ -26,7 +26,7 @@ const Login: React.FC = () => {
             localStorage.setItem("userEmail", email);
             localStorage.setItem("password", password);
 
-            navigate("/dashboard");
+            navigate("/home");
         } else {
             setError("Invalid login credentials.");
         }
@@ -37,9 +37,9 @@ const Login: React.FC = () => {
 
             {/* LEFT SIDE */}
             <div className="w-1/2 hidden lg:flex flex-col justify-center items-center text-white bg-linear-to-br from-blue-600 to-blue-500 shadow-lg rounded-r-[60px] p-10">
-                <h2 className="text-4xl font-bold mb-4">New Account?</h2>
+                <h2 className="text-4xl font-bold mb-4">Welcome Back!</h2>
                 <p className="text-sm opacity-90 mb-8">
-                    Sign up and discover a whole new experience.
+                    To keep connected with us, please login with your personal info.
                 </p>
             </div>
 
@@ -119,7 +119,7 @@ const Login: React.FC = () => {
                         </label>
 
                         <span
-                            onClick={() => navigate("/forgotpassword")}
+                            onClick={() => navigate("/forgot")}
                             className="text-blue-600 hover:underline cursor-pointer"
                         >
                             Forgot Password?

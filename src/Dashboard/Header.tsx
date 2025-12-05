@@ -1,7 +1,9 @@
 import { BsFillBellFill, BsPersonCircle, BsSearch, BsCalendarEventFill } from 'react-icons/bs';
+import { useNavigate } from "react-router-dom";
 import { FaCartPlus } from "react-icons/fa";
 
 function Header() {
+    const navigate = useNavigate();
     return (
         <header className="sticky top-0 z-20 bg-white border-b border-gray-200 px-4 py-2 flex items-center justify-between shadow-sm">
 
@@ -22,7 +24,11 @@ function Header() {
             </div>
 
             <div className="flex items-center justify-between space-x-3">
-                <BsFillBellFill className="text-lg text-gray-500 hover:text-blue-600 cursor-pointer" />
+                <BsFillBellFill
+                    className="text-lg text-gray-500 hover:text-blue-600 cursor-pointer"
+                    onClick={() => navigate('/work')}
+                    title="Work / Notifications"
+                />
                 <BsCalendarEventFill className="text-lg text-gray-500 hover:text-blue-600 cursor-pointer" />
                 <FaCartPlus className="text-lg text-gray-500 hover:text-blue-600 cursor-pointer" />
 

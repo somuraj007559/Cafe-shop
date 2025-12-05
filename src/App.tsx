@@ -1,77 +1,59 @@
-import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from "react-router-dom";
-import Sidebar from './Dashboard/Sidebar';
-import Header from './Dashboard/Header';
+import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from "react-router-dom";
 import Login from "./login/login";
-import Billing from "./billing";
-import EmployeeTable from "./Employees/EmployeeTable";
-import OtpPage from "./login/Otppage";
-import ForgotPassword from "./login/ForgotPassword";
-import Register from "./login/Register";
-import GmailMenu from "./login/GmailMenu";
-import ResetPassword from "./login/reset_password";
+import Home from "./Dashboard/Home";
+import Layout from "./Dashboard/Layout";
 import TableList from "./Table";
-import VendorTable from "./purchase/VendorTable";
-import { useEffect } from "react";
-import Home from "./Dashboard";
+import Register from "./login/Register";
+import ForgotPassword from "./login/ForgotPassword";
+import OtpPage from "./login/Otppage";
+import Billing from "./billing";
+import Employees from "./Employees";
+import PurchasePage from "./purchase/PurchasePage";
+import VendorPage from "./purchase/VendorPage";
+import WorkPage from "./Dashboard/WorkPage";
 
-// function Home() {
-//   return (
-//     <div className="flex bg-gray-50 min-h-screen">
-//       <div className="w-64 bg-white shadow-md fixed h-full">
-//         <Sidebar />
-//       </div>
-
-//       <div className="flex-1 ml-64">
-//         <Header />
-
-//         <div className="p-6 space-y-6">
-//           <Routes>
-//             <Route path="/dashboard" element={<Home />} />
-//             <Route path="/billing" element={<Billing />} />
-//             <Route path="/employees" element={<EmployeeTable />} />
-//             <Route path="/table" element={<TableList />} />
-//             <Route
-//               path="/vendor"
-//               element={<VendorTable vendors={[]} />}
-//             />
-//           </Routes>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
+// Lightweight placeholder pages so sidebar links always resolve to a page
+const MenuPage = () => <div className="p-6">Menu page (placeholder)</div>;
+const InventoryPage = () => <div className="p-6">Inventory page (placeholder)</div>;
+// (real `PurchasePage` and `VendorPage` are imported above)
+const ExpensePage = () => <div className="p-6">Expense page (placeholder)</div>;
+const CustomerPage = () => <div className="p-6">Customer page (placeholder)</div>;
+const ReportsPage = () => <div className="p-6">Reports page (placeholder)</div>;
+const AdvancedOptionsPage = () => <div className="p-6">Advanced Options (placeholder)</div>;
+const SettingsPage = () => <div className="p-6">Settings (placeholder)</div>;
+const TableDetailPage = () => {
+  const params = useParams();
+  return <div className="p-6">Table detail: {params.id}</div>;
+};
 
 function App() {
-  // const navigate = useNavigate();
-
-  // useEffect(() => {
-  //   const savedUser = localStorage.getItem("user");
-
-  //   if (savedUser) {
-  //     navigate("/home");
-  //   } else {
-  //     navigate("/login");
-  //   }
-  // }, []);
   return (
     <Router>
       <Routes>
-
-        {/* LOGIN / AUTH PAGES */}
+        <Route path="/" element={<Login />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/forgotpassword" element={<ForgotPassword />} />
-        <Route path="/otp" element={<OtpPage />} />
-        <Route path="/gmailmenu" element={<GmailMenu />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/forgot" element={<ForgotPassword />} />
+        <Route path="/otppage" element={<OtpPage />} />
+        <Route path="/home" element={<Layout><Home /></Layout>} />
+        <Route path="/menu" element={<Layout><MenuPage /></Layout>} />
+        <Route path="/inventory" element={<Layout><InventoryPage /></Layout>} />
+        <Route path="/purchase" element={<Layout><PurchasePage /></Layout>} />
+        <Route path="/purchase/vendors" element={<Layout><VendorPage /></Layout>} />
+        <Route path="/purchase/vendor" element={<Layout><VendorPage /></Layout>} />
+        <Route path="/work" element={<Layout><WorkPage /></Layout>} />
+        <Route path="/billing" element={<Layout><Billing /></Layout>} />
+        <Route path="/expense" element={<Layout><ExpensePage /></Layout>} />
+        <Route path="/customer" element={<Layout><CustomerPage /></Layout>} />
+        <Route path="/employees" element={<Layout><Employees /></Layout>} />
+        <Route path="/reports" element={<Layout><ReportsPage /></Layout>} />
+        <Route path="/advanced-options" element={<Layout><AdvancedOptionsPage /></Layout>} />
+        <Route path="/settings" element={<Layout><SettingsPage /></Layout>} />
+        <Route path="/table" element={<TableList />} />
+        <Route path="/table/:id" element={<Layout><TableDetailPage /></Layout>} />
 
-        {/* Redirect root → login */}
-        <Route path="/" element={<Navigate to="/login" />} />
-
-        {/* DASHBOARD ROUTES */}
-        <Route path="/dashboard" element={<Home />} />
-
+        {/* Optional: redirect unknown paths to login */}
+        <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </Router>
   );
