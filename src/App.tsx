@@ -11,9 +11,10 @@ import Employees from "./Employees";
 import PurchasePage from "./purchase/PurchasePage";
 import VendorPage from "./purchase/VendorPage";
 import WorkPage from "./Dashboard/WorkPage";
+import { MenuPage} from "./Pages/MenuPage";
 
 // Lightweight placeholder pages so sidebar links always resolve to a page
-const MenuPage = () => <div className="p-6">Menu page (placeholder)</div>;
+//const MenuPage = () => <div className="p-6"></div>;
 const InventoryPage = () => <div className="p-6">Inventory page (placeholder)</div>;
 // (real `PurchasePage` and `VendorPage` are imported above)
 const ExpensePage = () => <div className="p-6">Expense page (placeholder)</div>;
